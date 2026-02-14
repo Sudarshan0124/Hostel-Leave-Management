@@ -105,7 +105,7 @@ async function signIn(req,res){
     return res.status(200).json(
         {
             message : "user logged in",
-            token : "bearer "+token
+            token : token
         }
     );
 }
@@ -125,17 +125,28 @@ async function parentDashboard(req,res){
                 _id:parentId
             }
         );
-        const leaveDetails = await Leave.findOne(
-            {
-                parentId,
-                isApproved : false,
-                isRejected : false
-            }
-        );
-        if(!leaveDetails){
+        // const leaveDetails = await Leave.findOne(
+        //     {
+        //         parentId,
+        //         isApproved : false,
+        //         isRejected : false
+        //     }
+        // );
+        const leaveDetails = await Leave.find({
+            parentId,
+            isApproved : false,
+            isRejected : false
+        });
+        // if(!leaveDetails){
+        //     return res.json({
+        //         parent,
+        //         error : "nothing to approve"
+        //     });
+        // }
+        if (leaveDetails.length === 0) {
             return res.json({
                 parent,
-                error : "nothing to approve"
+                leaveDetails: []
             });
         }
         return res.json({leaveDetails,parent});

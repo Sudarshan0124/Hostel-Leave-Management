@@ -24,6 +24,7 @@ export default function ParentDashboard() {
         );
         setLeaveData(response.data.leaveDetails);
         setParentData(response.data.parent);
+        console.log("FULL RESPONSE:", response.data);
         console.log(response.data.parent);
       } catch (err) {
         console.log(err);

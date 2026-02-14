@@ -9,7 +9,7 @@ export default function Table({ leaveData,setLeaveData }) {
         try {
             await axios.post('http://localhost:3000/parent/approveLeave', {}, {
                 headers: {
-                    authorization: localStorage.getItem("token")
+                    authorization: `Bearer ${localStorage.getItem("token")}`
                 }
             });
             toast.success("Leave approved successfully.", {
@@ -36,7 +36,7 @@ export default function Table({ leaveData,setLeaveData }) {
         try {
             await axios.post('http://localhost:3000/parent/rejectleave', {}, {
                 headers: {
-                    authorization: localStorage.getItem("token")
+                    authorization: `Bearer ${localStorage.getItem("token")}`
                 }
             });
             toast.success("Leave rejected successfully.", {

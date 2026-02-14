@@ -20,13 +20,15 @@ export default function LeaveApplication() {
 
     try {
       console.log("Date Type:", typeof dateOfLeave); // Debugging log
+      const wardenId = "PUT_REAL_WARDEN_ID_HERE"; // temporary test
 
       const response = await axios.post(
         "http://localhost:3000/student/leave",
         {
-          dateOfApplication: new Date(dateOfLeave).toISOString(), // ✅ Convert to ISO
-          dateOfReturn: new Date(dateOfReturn).toISOString(), // ✅ Convert to ISO
+          dateOfApplication: dateOfLeave , // new Date(dateOfLeave).toISOString() ✅ Convert to ISO
+          dateOfReturn: dateOfReturn , // new DaOfRette(dateurn).toISOString() ✅ Convert to ISO
           reason,
+          wardenId
         },
         {
           headers: {

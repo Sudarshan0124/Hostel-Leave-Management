@@ -98,11 +98,19 @@ function App() {
             )}
 
 
-            {isVerified && userType === "parent" && (
+            {/* {isVerified && userType === "parent" && (
+              <Route path="/parent/dashboard" element={<ParentDashboard />} />
+            )} */}
+
+            {true && (
               <Route path="/parent/dashboard" element={<ParentDashboard />} />
             )}
 
-            {isVerified && userType === "warden" && (
+            {/* {isVerified && userType === "warden" && (
+              <Route path="/warden/dashboard" element={<WardenDashboard />} />
+            )} */}
+
+            {true && (
               <Route path="/warden/dashboard" element={<WardenDashboard />} />
             )}
 

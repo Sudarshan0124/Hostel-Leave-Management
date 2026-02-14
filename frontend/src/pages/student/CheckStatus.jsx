@@ -12,7 +12,7 @@ export default function CheckStatus(){
                 const response = await axios.post("http://localhost:3000/student/status",{},
                     {
                         headers : {
-                            Authorization : localStorage.getItem("token")
+                            Authorization: `Bearer ${localStorage.getItem("token")}`
                         }
                     }
                 );

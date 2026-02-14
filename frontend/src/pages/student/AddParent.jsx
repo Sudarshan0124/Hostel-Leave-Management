@@ -18,7 +18,7 @@ export default function AddParent() {
             const response = await axios.post("http://localhost:3000/student/dashboard",{},
                 {
                     headers : {
-                        Authorization : localStorage.getItem("token")
+                        Authorization :  `Bearer ${localStorage.getItem("token")}`
                     }
                 }
             );
@@ -40,7 +40,7 @@ export default function AddParent() {
         },
         {
           headers: {
-            Authorization: localStorage.getItem("token"),
+            Authorization:  `Bearer ${localStorage.getItem("token")}`
           },
         }
       );
